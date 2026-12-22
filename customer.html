@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VENDORA | Find Local Vegetable Shops</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <!-- CUSTOMER HEADER -->
+
+    <header class="brand-header">
+
+        <div class="brand-logo">
+            <span class="logo-icon">🥬</span>
+            <h1>VENDORA</h1>
+        </div>
+
+        <p>Discover Fresh. Shop Local.</p>
+
+    </header>
+
+
+    <!-- CUSTOMER HOME PAGE -->
+
+    <main id="customer-home">
+
+        <section class="dashboard-container">
+
+            <div class="dashboard-welcome">
+
+                <div>
+                    <h1>Find Vegetable Shops Near You</h1>
+
+                    <p>
+                        Discover local vendors and support your neighbourhood shops.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- LOCATION SEARCH -->
+
+            <section class="dashboard-panel">
+
+                <h2>Find Shops Near You</h2>
+
+                <p>Use your current location or search by area.</p>
+
+                <button type="button" id="customer-location-button">
+                    📍 Use My Current Location
+                </button>
+
+                <p id="customer-location-status">
+                    Location not selected yet.
+                </p>
+
+                <div class="form-group">
+
+                    <label for="customer-area">
+                        Search by Area
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customer-area"
+                        placeholder="Enter area or locality"
+                    >
+
+                </div>
+
+                <button type="button" id="search-area-button">
+                    Search Area
+                </button>
+
+            </section>
+
+
+            <!-- VENDOR RESULTS -->
+
+            <section class="dashboard-panel">
+
+                <h2>Available Vegetable Shops</h2>
+
+                <div id="customer-vendor-list">
+
+                    <p>
+                        Search using your location or area to discover shops.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>© 2026 VENDORA. Supporting Local Vendors.</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./js/supabase.js"></script>
+    <script src="./js/customer.js" defer></script>
+
+
+</body>
+
+</html>

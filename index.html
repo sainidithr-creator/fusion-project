@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VENDORA - Smart Vegetable Vendor Management System">
+    <title>VENDORA | Vendor Management</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <div id="app">
+
+        <!-- HEADER -->
+        <header class="brand-header">
+            <div class="brand-logo">
+                <span class="logo-icon">V</span>
+                <span>VENDORA</span>
+            </div>
+            <p>Smart Vendor Management System</p>
+        </header>
+
+        <!-- LOGIN SECTION -->
+        <main class="auth-container" id="login-page">
+            <section class="auth-card">
+
+                <div id="login-section">
+                    <h1>Welcome Back!</h1>
+                    <p class="auth-description">
+                        Manage your vegetable business smarter.
+                    </p>
+
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-phone">Phone Number</label>
+                            <input type="tel" id="login-phone"
+                                placeholder="Enter your phone number" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password"
+                                placeholder="Enter your password" required>
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            Login to VENDORA
+                        </button>
+                    </form>
+
+                    <p class="auth-switch">
+                        New vendor?
+                        <button type="button" id="show-register">
+                            Create an account
+                        </button>
+                    </p>
+                </div>
+
+                <!-- REGISTRATION SECTION -->
+                <div id="register-section" hidden>
+                    <h1>Join VENDORA</h1>
+                    <p class="auth-description">
+                        Register your vegetable business.
+                    </p>
+
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="vendor-name">Vendor Name</label>
+                            <input type="text" id="vendor-name"
+                                placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-phone">Phone Number</label>
+                            <input type="tel" id="register-phone"
+                                placeholder="Enter your phone number" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vendor-address">Shop Address</label>
+                            <input type="text" id="vendor-address"
+                                placeholder="Enter your shop address" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-password">Create Password</label>
+                            <input type="password" id="register-password"
+                                placeholder="Create a password" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirm-password">Confirm Password</label>
+                            <input type="password" id="confirm-password"
+                                placeholder="Confirm your password" required>
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            Create Account
+                        </button>
+                    </form>
+
+                    <p class="auth-switch">
+                        Already registered?
+                        <button type="button" id="show-login">
+                            Login here
+                        </button>
+                    </p>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- DASHBOARD SECTION -->
+        <main id="dashboard-page" hidden>
+
+            <section class="dashboard-container">
+
+                <div class="dashboard-welcome">
+                    <div>
+                        <h1>Good Evening, Vendor!</h1>
+                        <p>Here's your business overview for today.</p>
+                    </div>
+
+                    <button type="button" id="logout-button"
+                        class="secondary-button">
+                        Logout
+                    </button>
+                </div>
+
+                <!-- SUMMARY CARDS -->
+                <div class="dashboard-stats">
+
+                    <div class="stat-card">
+                        <p>Today's Revenue</p>
+                        <h2 id="today-revenue">₹0</h2>
+                        <span>Daily sales amount</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Today's Sales</p>
+                        <h2 id="today-sales">0</h2>
+                        <span>Total bills created</span>
+                    </div>
+
+                </div>
+
+                <!-- QUICK ACTIONS -->
+                <section class="dashboard-panel">
+                    <h2>Quick Actions</h2>
+
+                    <div class="action-grid">
+
+                        <button type="button" class="action-card"
+                            id="create-bill-button">
+                            <span>🧾</span>
+                            <strong>Create New Bill</strong>
+                            <small>Prepare a customer bill</small>
+                        </button>
+
+                        <button type="button" class="action-card"
+                            id="sales-history-button">
+                            <span>📊</span>
+                            <strong>Sales History</strong>
+                            <small>View previous sales</small>
+                        </button>
+
+                        <button type="button" class="action-card"
+                            id="manage-prices-button">
+                            <span>🥬</span>
+                            <strong>Vegetable Prices</strong>
+                            <small>Manage price per kg</small>
+                        </button>
+
+                        <button type="button" class="action-card"
+                            id="lighting-button">
+                            <span>💡</span>
+                            <strong>Smart Lighting</strong>
+                            <small>Monitor lighting status</small>
+                        </button>
+                        <button type="button" class="action-card"
+                            id="shop-profile-button">
+                            <span>🏪</span>
+                            <strong>Shop Profile</strong>
+                            <small>Manage your shop information</small>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- RECENT SALES -->
+                <section class="dashboard-panel">
+                    <h2>Recent Sales</h2>
+                    <p id="recent-sales-message">
+                        No sales recorded yet. Create your first bill!
+                    </p>
+                </section>
+
+            </section>
+
+        </main>
+
+        <!-- SHOP PROFILE PAGE -->
+<main id="shop-profile-page" hidden>
+
+    <section class="dashboard-container">
+
+        <div class="dashboard-welcome">
+            <div>
+                <h1>My Shop Profile</h1>
+                <p>Manage your vegetable shop details.</p>
+            </div>
+
+            <button type="button" id="shop-profile-back"
+                class="secondary-button">
+                Back to Dashboard
+            </button>
+        </div>
+
+        <section class="dashboard-panel">
+
+            <h2>Shop Information</h2>
+
+            <div class="form-group">
+                <label for="shop-name">Shop Name</label>
+                <input type="text" id="shop-name"
+                    placeholder="Example: Saini Fresh Vegetables">
+            </div>
+
+            <div class="form-group">
+                <label for="shop-type">Shop Type</label>
+                <select id="shop-type">
+                    <option value="Vegetable Shop">Vegetable Shop</option>
+                    <option value="Fruit Shop">Fruit Shop</option>
+                    <option value="Grocery Shop">Grocery Shop</option>
+                    <option value="Street Vendor">Street Vendor</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="shop-address">Shop Address</label>
+                <textarea id="shop-address"
+                    placeholder="Enter your complete shop address"></textarea>
+            </div>
+             
+<div class="form-group">
+    <label>Shop Location</label>
+
+    <button type="button" id="detect-shop-location">
+        📍 Detect My Shop Location
+    </button>
+
+    <p id="location-status">
+        Shop location not detected yet.
+    </p>
+
+    <input type="hidden" id="shop-latitude">
+    <input type="hidden" id="shop-longitude">
+
+    <a id="shop-map-link"
+       href="#"
+       target="_blank"
+       hidden>
+        View Shop Location on Google Maps
+    </a>
+</div>
+
+            <div class="form-group">
+                <label for="shop-photo">Shop Photograph</label>
+                <input type="file"
+                  id="shop-photo"
+                  accept="image/jpeg,image/png,image/webp"
+                  style="display: block; width: 100%; padding: 12px; cursor: pointer;">
+            </div>
+
+            <div id="shop-photo-preview"></div>
+
+            <button type="button" id="save-shop-profile"
+                class="primary-button">
+                Save Shop Profile
+            </button>
+
+            <p id="shop-profile-status"></p>
+
+        </section>
+
+    </section>
+
+</main>
+<!-- BILLING PAGE -->
+<main id="billing-page" hidden>
+
+    <section class="dashboard-container">
+
+        <div class="dashboard-welcome">
+            <div>
+                <h1>Create New Bill</h1>
+                <p>Add vegetables and calculate the customer's total.</p>
+            </div>
+
+            <button type="button" id="back-dashboard"
+                class="secondary-button">
+                Back to Dashboard
+            </button>
+        </div>
+
+        <!-- ADD VEGETABLE -->
+        <section class="dashboard-panel">
+
+            <h2>Add Vegetable</h2>
+
+            <div class="form-group">
+                <label for="vegetable-name">Vegetable Name</label>
+                <select id="vegetable-name">
+                    <option value="">Select vegetable</option>
+                    <option value="Tomato">Tomato</option>
+                    <option value="Onion">Onion</option>
+                    <option value="Potato">Potato</option>
+                    <option value="Carrot">Carrot</option>
+                    <option value="Beans">Beans</option>
+                    <option value="Cabbage">Cabbage</option>
+                    <option value="Brinjal">Brinjal</option>
+                    <option value="Beetroot">Beetroot</option>
+                    <option value="Green Chilli">Green Chilli</option>
+                    <option value="Drumstick">Drumstick</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="vegetable-weight">Weight (grams)</label>
+                <input type="number" id="vegetable-weight"
+                    placeholder="Example: 500" min="1">
+            </div>
+
+            <div class="form-group">
+                <label for="vegetable-price">Price per kg (₹)</label>
+                <input type="number" id="vegetable-price"
+                    placeholder="Example: 40" min="0" step="0.01">
+            </div>
+
+            <button type="button" class="primary-button"
+                id="add-vegetable-button">
+                + Add to Bill
+            </button>
+            <button type="button" class="secondary-button" 
+             id="voice-billing-button">
+             🎙️ Start Voice Billing
+            </button>
+
+<p id="voice-status">
+    Click the microphone button to speak your order.
+</p>
+
+        </section>
+
+        <!-- BILL ITEMS -->
+        <section class="dashboard-panel">
+
+            <h2>Current Bill</h2>
+
+            <div class="table-responsive">
+                <table class="bill-table">
+                    <thead>
+                        <tr>
+                            <th>Vegetable</th>
+                            <th>Weight</th>
+                            <th>Price/kg</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bill-items">
+                        <tr>
+                            <td colspan="5">No items added yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bill-total">
+                <span>Total Amount</span>
+                <strong id="bill-total">₹0.00</strong>
+            </div>
+
+            <div class="form-group">
+                <label for="payment-method">Payment Method</label>
+                <select id="payment-method">
+                    <option value="Cash">Cash</option>
+                    <option value="UPI">UPI</option>
+                </select>
+            </div>
+
+            <button type="button" class="primary-button"
+                id="complete-bill-button">
+                Complete Bill
+            </button>
+
+        </section>
+
+    </section>
+
+</main>
+
+<!-- SALES HISTORY PAGE -->
+<main id="sales-history-page" hidden>
+
+    <section class="dashboard-container">
+
+        <div class="dashboard-welcome">
+            <div>
+                <h1>Sales History</h1>
+                <p>View your previously completed bills.</p>
+            </div>
+
+            <button type="button" id="history-back-dashboard"
+                class="secondary-button">
+                Back to Dashboard
+            </button>
+        </div>
+
+        <section class="dashboard-panel">
+
+            <h2>All Transactions</h2>
+
+            <div class="table-responsive">
+                <table class="bill-table">
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Payment</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="sales-history-list">
+                        <tr>
+                            <td colspan="4">No transactions yet.</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+    </section>
+
+</main>
+<main id="prices-page" hidden>
+    <section class="dashboard-container">
+        <h2>Vegetable Price Management</h2>
+        <p>Manage your daily vegetable prices per kg.</p>
+
+        <button id="prices-back-dashboard">Back to Dashboard</button>
+
+        <div class="form-group">
+            <label for="price-vegetable">Vegetable</label>
+            <select id="price-vegetable">
+                <option value="Tomato">Tomato</option>
+                <option value="Onion">Onion</option>
+                <option value="Potato">Potato</option>
+                <option value="Carrot">Carrot</option>
+                <option value="Beans">Beans</option>
+                <option value="Cabbage">Cabbage</option>
+                <option value="Brinjal">Brinjal</option>
+                <option value="Beetroot">Beetroot</option>
+                <option value="Green Chilli">Green Chilli</option>
+                <option value="Drumstick">Drumstick</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="price-per-kg">Price per kg (₹)</label>
+            <input type="number" id="price-per-kg" min="1" placeholder="Enter price">
+        </div>
+
+        <button id="save-price-button">Save Price</button>
+
+        <h3>Current Vegetable Prices</h3>
+        <div id="vegetable-price-list"></div>
+    </section>
+</main>
+        <!-- FOOTER -->
+        <footer class="main-footer">
+            <p>VENDORA © 2026 | Smart Vendor Management</p>
+        </footer>
+
+    </div>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./js/supabase.js"></script>
+    <script src="./js/app.js" defer></script>
+
+
+</body>
+</html>
